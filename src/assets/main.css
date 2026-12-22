@@ -1,0 +1,223 @@
+@import 'tailwindcss';
+
+@font-face {
+  font-family: 'Bricolage';
+  src: url('./fonts/bricolage.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'Jakarta';
+  src: url('./fonts/jakarta.woff2') format('woff2');
+  font-weight: 200 800;
+  font-display: swap;
+}
+
+/* Kuning = problem/kebutuhan, biru = solusi. */
+@theme {
+  --color-primary: #2563eb;
+  --color-primary-dark: #1d4ed8;
+  --color-primary-soft: #ebf1ff;
+  --color-accent: #facc15;
+  --color-accent-soft: #fef6cd;
+  --color-mist: #f8fafc;
+  --color-ink: #0e1a36;
+  --color-muted: #4b5773;
+  --color-line: #e2e8f3;
+
+  --font-sans: 'Jakarta', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Bricolage', 'Jakarta', ui-sans-serif, system-ui, sans-serif;
+
+  --shadow-card: 0 1px 2px rgb(14 26 54 / 0.04), 0 14px 34px -22px rgb(37 99 235 / 0.35);
+  --shadow-lift: 0 2px 4px rgb(14 26 54 / 0.05), 0 24px 44px -22px rgb(37 99 235 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 4.5rem;
+    scrollbar-gutter: stable;
+  }
+  html:has(dialog[open]) {
+    overflow: hidden;
+  }
+  body {
+    @apply bg-white font-sans text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-display);
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-primary);
+    outline-offset: 3px;
+  }
+}
+
+@layer components {
+  .wrap {
+    @apply mx-auto w-full max-w-6xl px-5 sm:px-8;
+  }
+  .section {
+    @apply py-20 sm:py-28;
+  }
+  .heading {
+    @apply text-[2.1rem] leading-[1.08] font-bold tracking-tight sm:text-5xl;
+  }
+  .card {
+    @apply rounded-3xl border border-line bg-white shadow-card;
+  }
+  .btn {
+    @apply inline-flex min-h-12 cursor-pointer items-center justify-center gap-2 rounded-xl border-2 px-4 font-bold sm:px-6 transition duration-200 hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98];
+  }
+  .btn-primary {
+    @apply border-primary bg-primary text-white hover:border-primary-dark hover:bg-primary-dark hover:shadow-lift;
+  }
+  .btn-outline {
+    @apply border-line bg-white text-ink hover:border-primary hover:text-primary;
+  }
+  .tag {
+    @apply inline-flex items-center rounded-full px-3 py-1 text-xs font-bold;
+  }
+  .field {
+    @apply mt-1.5 block w-full rounded-xl border border-ink/15 bg-white px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-primary;
+  }
+  .on-dark :focus-visible,
+  .on-dark:focus-visible {
+    outline-color: var(--color-accent);
+  }
+}
+
+/* Animasi masuk di hero */
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+}
+.rise {
+  animation: rise 0.7s cubic-bezier(0.2, 0.7, 0.2, 1) var(--d, 0ms) both;
+}
+
+/* Scroll reveal (lihat composables/reveal.js) */
+[data-reveal] {
+  transition:
+    opacity 0.6s ease var(--reveal-delay, 0ms),
+    transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) var(--reveal-delay, 0ms);
+}
+[data-reveal='hidden'] {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+/* Transisi Vue */
+.swap-enter-active,
+.swap-leave-active {
+  transition:
+    opacity 0.18s ease,
+    transform 0.18s ease;
+}
+.swap-enter-from {
+  opacity: 0;
+  transform: translateY(6px);
+}
+.swap-leave-to {
+  opacity: 0;
+  transform: translateY(-6px);
+}
+.grid-move,
+.grid-enter-active {
+  transition:
+    opacity 0.35s ease,
+    transform 0.35s ease;
+}
+.grid-enter-from {
+  opacity: 0;
+  transform: scale(0.96);
+}
+.grid-leave-active {
+  display: none;
+}
+.menu-enter-active,
+.menu-leave-active {
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+.menu-enter-from,
+.menu-leave-to {
+  opacity: 0;
+  transform: translateY(-8px);
+}
+
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+/* Modal project (elemen <dialog> bawaan browser) */
+.modal {
+  margin: auto;
+  width: min(46rem, calc(100% - 2rem));
+  max-width: none;
+  max-height: min(90dvh, 56rem);
+  overflow: auto;
+  overscroll-behavior: contain;
+  border: 0;
+  padding: 0;
+  border-radius: 1.5rem;
+  color: var(--color-ink);
+  background: #fff;
+  opacity: 0;
+  transform: translateY(24px);
+  transition:
+    opacity 0.25s ease,
+    transform 0.25s ease,
+    overlay 0.25s allow-discrete,
+    display 0.25s allow-discrete;
+}
+.modal[open] {
+  opacity: 1;
+  transform: none;
+}
+.modal::backdrop {
+  background: rgb(14 26 54 / 0.55);
+  backdrop-filter: blur(3px);
+}
+@starting-style {
+  .modal[open] {
+    opacity: 0;
+    transform: translateY(24px);
+  }
+}
+@media (max-width: 639px) {
+  .modal {
+    margin: auto 0 0;
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 1.5rem 1.5rem 0 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0s !important;
+  }
+}
