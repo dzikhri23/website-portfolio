@@ -18,8 +18,8 @@ const current = computed(() => cases[index.value])
   <section id="home" aria-labelledby="hero-title" class="overflow-x-clip">
     <div class="wrap grid items-center gap-14 pt-10 pb-16 md:grid-cols-[1.1fr_0.9fr] md:gap-10 md:pt-14 lg:min-h-[calc(100svh-4.5rem)] lg:grid-cols-[1.15fr_0.85fr] lg:gap-14 lg:py-14">
       <div>
-        <h1 id="hero-title" class="rise text-[clamp(2.5rem,8.5vw,6rem)] leading-[0.95] font-extrabold tracking-tight break-words">
-          {{ profile.name }}
+        <h1 id="hero-title" class="rise -translate-y-[3px] text-[clamp(2.5rem,8.5vw,6rem)] leading-[0.95] font-extrabold tracking-tight break-words">
+          II DZIKHRI MUTTAQIN
         </h1>
         <p class="rise mt-6 max-w-lg text-xl leading-snug font-bold text-primary [--d:90ms] sm:text-2xl">
           {{ profile.role }}
