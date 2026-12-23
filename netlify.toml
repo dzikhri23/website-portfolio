@@ -1,0 +1,6 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  # Local CLI deploys can reach the build command before dependencies are installed.
+  command = "(test -x node_modules/.bin/vite || npm ci --include=dev) && npm run build"
+  publish = "dist"
